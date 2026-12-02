@@ -21,7 +21,7 @@
           <li><a href="${base}blog/">Blog</a></li>
           <li><a href="${base}tools/swingweight-estimator.html">Tools</a></li>
           <li><a href="${base}shop/">Shop</a></li>
-          <li><a href="${base}inner-circle/">Inner Circle</a></li>
+          <li><a href="${base}ask-us/">Ask Us</a></li>
           <li><a href="${base}index.html#about">About</a></li>
           <li><a href="https://www.acetenniscoach.ca/?next=circle&amp;mode=login#auth-section">Member Login</a></li>
         </ul>
