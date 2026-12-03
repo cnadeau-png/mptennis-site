@@ -23,7 +23,6 @@
           <li><a href="${base}shop/">Shop</a></li>
           <li><a href="${base}ask-us/">Ask Us</a></li>
           <li><a href="${base}index.html#about">About</a></li>
-          <li><a href="https://www.acetenniscoach.ca/?next=circle&amp;mode=login#auth-section">Member Login</a></li>
         </ul>
         <a href="https://youtube.com/@mptennis?sub_confirmation=1" target="_blank" rel="noopener" class="lnav-sub">Subscribe</a>
         <button class="lnav-menu" id="nav-hamburger" aria-expanded="false" aria-controls="lnav-links">Menu</button>
