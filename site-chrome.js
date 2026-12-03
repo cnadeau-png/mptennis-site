@@ -30,14 +30,13 @@
       </div>
     </header>`;
 
-  const rallyFrame = `<iframe src="https://embeds.beehiiv.com/b2c974b1-a908-4d4a-91e8-1121c1051c2a?slim=true" data-test-id="beehiiv-embed" title="Subscribe to RALLY Notes" height="52" frameborder="0" scrolling="no" loading="lazy" style="margin:0;border-radius:0;background-color:transparent;width:100%;max-width:440px;display:block;"></iframe>`;
 
 
   const footHTML = `
     <div class="lfoot-rally">
       <div class="lfoot-rally-inner">
         <p><b>RALLY Notes</b> Free tennis notes in your inbox.</p>
-        ${rallyFrame}
+        <div class="rally-form" id="rally-form"></div>
       </div>
     </div>
     <footer class="lfoot">
@@ -59,6 +58,18 @@
   document.body.insertAdjacentHTML("afterbegin", bgHTML);
   document.querySelectorAll("[data-site-nav]").forEach((el) => { el.outerHTML = navHTML; });
   document.querySelectorAll("[data-site-footer]").forEach((el) => { el.outerHTML = footHTML; });
+
+  // RALLY Notes sign up (SendFox). Scripts added as HTML text don't run,
+  // so the SendFox embed script is created as a real element inside the box.
+  const rallyBox = document.getElementById("rally-form");
+  if (rallyBox) {
+    const sf = document.createElement("script");
+    sf.src = "https://cdn.sendfox.com/js/embed.js";
+    sf.async = true;
+    sf.setAttribute("data-form", "19v8ly");
+    sf.setAttribute("data-api", "https://sendfox.com");
+    rallyBox.appendChild(sf);
+  }
 
   const nav = document.getElementById("site-nav");
   const btn = document.getElementById("nav-hamburger");

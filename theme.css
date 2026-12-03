@@ -78,7 +78,11 @@ body .lnav { position: sticky; top: 0; z-index: 60; transition: background-color
 .lfoot-rally-inner { max-width: 1280px; margin: 0 auto; padding: 20px clamp(16px,5vw,72px); display: flex; align-items: center; justify-content: space-between; gap: 12px 28px; flex-wrap: wrap; }
 .lfoot-rally p { margin: 0; font-size: 16px; color: var(--ink) !important; }
 .lfoot-rally p b { margin-right: 8px; }
-.lfoot-rally iframe { flex: 1 1 300px; }
+.lfoot-rally .rally-form { flex: 1 1 300px; max-width: 520px; }
+.rally-form form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; }
+.rally-form input[type=email], .rally-form input[type=text] { flex: 1 1 180px; min-height: 44px; padding: 0 14px !important; font: 500 15px var(--font); }
+.rally-form button, .rally-form input[type=submit] { min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--accent); color: var(--ink); font: 700 15px var(--font); cursor: pointer; }
+.rally-form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* ── Footer ── */
 .lfoot { background: rgba(255,255,255,.7); backdrop-filter: blur(10px); border-top: 1px solid var(--line); margin-top: 80px; }

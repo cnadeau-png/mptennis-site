@@ -363,7 +363,11 @@
     .rally-strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px}
     .rally-strip p{margin:0;font-size:16px;color:var(--ink)}
     .rally-strip p b{margin-right:8px}
-    .rally-strip iframe{flex:1 1 300px}
+    .rally-strip .rally-form{flex:1 1 300px;max-width:520px}
+    .rally-form form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
+    .rally-form input[type=email],.rally-form input[type=text]{flex:1 1 180px;min-height:44px;padding:0 14px;border:1px solid rgba(10,22,40,.18);border-radius:10px;background:#fff;color:var(--ink);font:500 15px "Inter Tight",system-ui,sans-serif}
+    .rally-form button,.rally-form input[type=submit]{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#7EC845;color:#0A1628;font:700 15px "Inter Tight",system-ui,sans-serif;cursor:pointer}
+    .rally-form label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
     footer{background:rgba(255,255,255,.7);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
     footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px;font-size:15px}
     footer img{height:18px;width:auto}
@@ -636,7 +640,7 @@
   <div class="rally-strip">
     <div class="wrap">
       <p><b>RALLY Notes</b> Free tennis notes in your inbox.</p>
-      <iframe src="https://embeds.beehiiv.com/b2c974b1-a908-4d4a-91e8-1121c1051c2a?slim=true" data-test-id="beehiiv-embed" title="Subscribe to RALLY Notes" height="52" frameborder="0" scrolling="no" loading="lazy" style="margin:0;border-radius:0;background-color:transparent;width:100%;max-width:440px;display:block;"></iframe>
+      <div class="rally-form"><script src="https://cdn.sendfox.com/js/embed.js" data-form="19v8ly" data-api="https://sendfox.com" async></script></div>
     </div>
   </div>
   <footer>
