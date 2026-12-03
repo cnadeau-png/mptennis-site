@@ -30,16 +30,9 @@
       </div>
     </header>`;
 
-  const rallyFrame = `<iframe src="https://embeds.beehiiv.com/b2c974b1-a908-4d4a-91e8-1121c1051c2a?slim=true" data-test-id="beehiiv-embed" title="Subscribe to RALLY Notes" height="52" frameborder="0" scrolling="no" loading="lazy" style="margin:0;border-radius:0;background-color:transparent;width:100%;max-width:440px;display:block;"></iframe>`;
 
 
   const footHTML = `
-    <div class="lfoot-rally">
-      <div class="lfoot-rally-inner">
-        <p><b>RALLY Notes</b> Free tennis notes in your inbox.</p>
-        ${rallyFrame}
-      </div>
-    </div>
     <footer class="lfoot">
       <div class="lfoot-inner">
         <a href="${base}index.html" aria-label="MPTennis home">${logo(18)}</a>
@@ -59,6 +52,29 @@
   document.body.insertAdjacentHTML("afterbegin", bgHTML);
   document.querySelectorAll("[data-site-nav]").forEach((el) => { el.outerHTML = navHTML; });
   document.querySelectorAll("[data-site-footer]").forEach((el) => { el.outerHTML = footHTML; });
+
+
+  // RALLY Notes sign up: SendFox sticky bar at the top of every page.
+  (function(){
+      /* SendFox sticky bar: it pins itself to the top of the screen above everything.
+         Measure it and push our menu and page down by its height while it shows. */
+      var ro = null, seen = null;
+      function sync(){
+        var bar = document.querySelector(".sendfox-embed-card");
+        var h = 0;
+        if (bar && getComputedStyle(bar).position === "fixed" && bar.getBoundingClientRect().top < 5) h = bar.offsetHeight;
+        document.documentElement.style.setProperty("--sf-bar", h + "px");
+        if (bar && bar !== seen && window.ResizeObserver) { seen = bar; if (ro) ro.disconnect(); ro = new ResizeObserver(sync); ro.observe(bar); }
+      }
+      new MutationObserver(sync).observe(document.body, { childList: true });
+      window.addEventListener("resize", sync);
+      var sf = document.createElement("script");
+      sf.src = "https://cdn.sendfox.com/js/embed.js";
+      sf.async = true;
+      sf.setAttribute("data-form", "19v8ly");
+      sf.setAttribute("data-api", "https://sendfox.com");
+      document.body.appendChild(sf);
+    })();
 
   const nav = document.getElementById("site-nav");
   const btn = document.getElementById("nav-hamburger");
