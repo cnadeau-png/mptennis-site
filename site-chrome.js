@@ -33,12 +33,6 @@
 
 
   const footHTML = `
-    <div class="lfoot-rally">
-      <div class="lfoot-rally-inner">
-        <p><b>RALLY Notes</b> Free tennis notes in your inbox.</p>
-        <div class="rally-form" id="rally-form"></div>
-      </div>
-    </div>
     <footer class="lfoot">
       <div class="lfoot-inner">
         <a href="${base}index.html" aria-label="MPTennis home">${logo(18)}</a>
@@ -59,17 +53,28 @@
   document.querySelectorAll("[data-site-nav]").forEach((el) => { el.outerHTML = navHTML; });
   document.querySelectorAll("[data-site-footer]").forEach((el) => { el.outerHTML = footHTML; });
 
-  // RALLY Notes sign up (SendFox). Scripts added as HTML text don't run,
-  // so the SendFox embed script is created as a real element inside the box.
-  const rallyBox = document.getElementById("rally-form");
-  if (rallyBox) {
-    const sf = document.createElement("script");
-    sf.src = "https://cdn.sendfox.com/js/embed.js";
-    sf.async = true;
-    sf.setAttribute("data-form", "19v8ly");
-    sf.setAttribute("data-api", "https://sendfox.com");
-    rallyBox.appendChild(sf);
-  }
+
+  // RALLY Notes sign up: SendFox sticky bar at the top of every page.
+  (function(){
+      /* SendFox sticky bar: it pins itself to the top of the screen above everything.
+         Measure it and push our menu and page down by its height while it shows. */
+      var ro = null, seen = null;
+      function sync(){
+        var bar = document.querySelector(".sendfox-embed-card");
+        var h = 0;
+        if (bar && getComputedStyle(bar).position === "fixed" && bar.getBoundingClientRect().top < 5) h = bar.offsetHeight;
+        document.documentElement.style.setProperty("--sf-bar", h + "px");
+        if (bar && bar !== seen && window.ResizeObserver) { seen = bar; if (ro) ro.disconnect(); ro = new ResizeObserver(sync); ro.observe(bar); }
+      }
+      new MutationObserver(sync).observe(document.body, { childList: true });
+      window.addEventListener("resize", sync);
+      var sf = document.createElement("script");
+      sf.src = "https://cdn.sendfox.com/js/embed.js";
+      sf.async = true;
+      sf.setAttribute("data-form", "19v8ly");
+      sf.setAttribute("data-api", "https://sendfox.com");
+      document.body.appendChild(sf);
+    })();
 
   const nav = document.getElementById("site-nav");
   const btn = document.getElementById("nav-hamburger");
