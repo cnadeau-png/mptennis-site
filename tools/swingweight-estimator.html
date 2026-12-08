@@ -37,6 +37,15 @@
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" }
   }
   </script>
+  <style>
+    /* SendFox form, matched to the site */
+    #sw-form { min-height: 150px; }
+    #sw-form .sendfox-embed, #sw-form .sendfox-embed-card { max-width: none !important; width: 100% !important; margin: 0 !important; }
+    #sw-form .sendfox-embed-card { padding: 0 !important; border: 0 !important; box-shadow: none !important; background: transparent !important; }
+    #sw-form :is(label, input, button) { font-family: var(--font) !important; }
+    #sw-form input[name="email"] { min-height: 52px; font-size: 16px !important; }
+    #sw-form button { background: var(--accent) !important; color: var(--ink) !important; min-height: 52px; font-size: 16px !important; font-weight: 700 !important; border-radius: 12px !important; }
+  </style>
 </head>
 <body class="page" data-base="../" data-no-signup-bar>
 
@@ -67,6 +76,17 @@
         <!-- SendFox form 302651. Adds people to "Swingweight Calculator" and "MPTennis & Ace", then opens the calculator. -->
         <div class="gate-form-host" id="sw-form"></div>
         <script src="https://cdn.sendfox.com/js/embed.js" async data-form="1xvv8z" data-api="https://sendfox.com" data-target="#sw-form"></script>
+        <script>
+          // SendFox labels the button "Submit". Give it a clear label once the form loads.
+          (function () {
+            var host = document.getElementById('sw-form');
+            var mo = new MutationObserver(function () {
+              var b = host.querySelector('button');
+              if (b) { mo.disconnect(); b.textContent = 'Open the calculator'; }
+            });
+            mo.observe(host, { childList: true, subtree: true });
+          })();
+        </script>
 
         <p class="gate-fine">After you sign up, the calculator opens on the next page. Your info is never shared.</p>
       </div>
