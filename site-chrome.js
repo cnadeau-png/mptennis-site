@@ -14,15 +14,15 @@
   const navHTML = `
     <header class="lnav" id="site-nav">
       <div class="lnav-inner">
-        <a href="${base}index.html" aria-label="MPTennis home" class="lnav-logo">${logo(26)}</a>
+        <a href="${base}./" aria-label="MPTennis home" class="lnav-logo">${logo(26)}</a>
         <ul class="lnav-links" id="lnav-links">
-          <li><a href="${base}index.html#gear">Gear Tests</a></li>
-          <li><a href="${base}index.html#matches">On Court</a></li>
+          <li><a href="${base}./#gear">Gear Tests</a></li>
+          <li><a href="${base}./#matches">On Court</a></li>
           <li><a href="${base}blog/">Blog</a></li>
-          <li><a href="${base}tools/swingweight-estimator.html">Tools</a></li>
+          <li><a href="${base}tools/swingweight-estimator">Tools</a></li>
           <li><a href="${base}shop/">Shop</a></li>
           <li><a href="${base}ask-us/">Ask Us</a></li>
-          <li><a href="${base}index.html#about">About</a></li>
+          <li><a href="${base}./#about">About</a></li>
         </ul>
         <a href="https://youtube.com/@mptennis?sub_confirmation=1" target="_blank" rel="noopener" class="lnav-sub">Subscribe</a>
         <button class="lnav-menu" id="nav-hamburger" aria-expanded="false" aria-controls="lnav-links">Menu</button>
@@ -34,7 +34,7 @@
   const footHTML = `
     <footer class="lfoot">
       <div class="lfoot-inner">
-        <a href="${base}index.html" aria-label="MPTennis home">${logo(18)}</a>
+        <a href="${base}./" aria-label="MPTennis home">${logo(18)}</a>
         <nav>
           <a href="https://youtube.com/@mptennis" target="_blank" rel="noopener">YouTube</a>
           <a href="https://www.instagram.com/mptennisnb/" target="_blank" rel="noopener">Instagram</a>

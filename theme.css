@@ -188,3 +188,12 @@ label { color: var(--ink) !important; }
 .page .post-cta-card :is(p, strong, em) { color: rgba(244,242,236,.78) !important; }
 .page .post-cta-card p a { color: var(--accent) !important; }
 .page-hero h1, .page h1, .page h2 { text-transform: none !important; }
+
+/* ── About the author box on reviews ── */
+.author-box { max-width: 920px; margin: 28px auto 0; display: flex; gap: 20px; align-items: flex-start; background: var(--glass); border: 1px solid rgba(255,255,255,.9); border-radius: 24px; padding: 24px; }
+.author-box img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.author-box h3 { margin: 0 0 6px; font-size: 20px; }
+.author-box p { margin: 0 0 8px; font-size: 16px; line-height: 1.6; }
+.author-box a { color: var(--accent-ink); font-weight: 600; }
+@media (max-width: 960px) { .author-box { margin: 20px 12px 0; } }
+@media (max-width: 480px) { .author-box { flex-direction: column; } }
