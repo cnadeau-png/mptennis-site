@@ -37,8 +37,8 @@
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" }
   }
   </script>
-<style>#jot-host iframe, #jot-host form { background: transparent !important; } .jotform-form { background: transparent !important; } </style></head>
-<body class="page" data-base="../">
+</head>
+<body class="page" data-base="../" data-no-signup-bar>
 
   <div data-site-nav></div>
 
@@ -53,7 +53,7 @@
       <div class="gate-wrap">
         <div class="gate-eyebrow">Get instant access</div>
         <h2>Drop your email. Unlock the calculator.</h2>
-        <p>We'll send you the link instantly and add you to the MPTennis racquet fit list — short, useful emails on tactics, gear, and what we're teaching. Unsubscribe any time.</p>
+        <p>The calculator opens right away. You'll also join the MPTennis email list — short, useful emails on tactics, gear, and what we're teaching. Unsubscribe any time.</p>
 
         <ul class="gate-checks">
           <li>Estimated swingweight in kg·cm²</li>
@@ -64,12 +64,11 @@
           <li>Works for any modern frame</li>
         </ul>
 
-        <div class="gate-form-host" id="jot-host" style="background: transparent; border-radius: 12px; overflow: hidden;">
-          <!-- Jotform lead capture (form 260658566108060) -->
-          <script type="text/javascript" src="https://form.jotform.com/jsform/260658566108060"></script>
-        </div>
+        <!-- SendFox form 302651. Adds people to "Swingweight Calculator" and "MPTennis & Ace", then opens the calculator. -->
+        <div class="gate-form-host" id="sw-form"></div>
+        <script src="https://cdn.sendfox.com/js/embed.js" async data-form="1xvv8z" data-api="https://sendfox.com" data-target="#sw-form"></script>
 
-        <p class="gate-fine">After submitting, you'll be redirected to the full calculator. Your info is never shared.</p>
+        <p class="gate-fine">After you sign up, the calculator opens on the next page. Your info is never shared.</p>
       </div>
 
       
@@ -86,6 +85,6 @@
   </main>
 
   <div data-site-footer></div>
-  <script src="../site-chrome.js?v=12"></script>
+  <script src="../site-chrome.js?v=13"></script>
 </body>
 </html>
