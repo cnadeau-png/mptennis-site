@@ -2,6 +2,9 @@ User-agent: *
 Allow: /
 
 # AI crawlers — explicitly welcomed
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 

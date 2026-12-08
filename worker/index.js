@@ -45,7 +45,7 @@ async function latestVideo(env, origin) {
       id,
       title: decode(pick(e, 'title')),
       published: pick(e, 'published'),
-      post: post ? `blog/${post.slug}.html` : null,
+      post: post ? `blog/${post.slug}` : null,
     };
   }
   throw new Error('no long video in feed');

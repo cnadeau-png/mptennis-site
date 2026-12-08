@@ -5,3 +5,5 @@ wrangler.jsonc
 *.md
 brizy-custom.css
 worker
+scripts
+.wrangler

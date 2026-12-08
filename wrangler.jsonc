@@ -3,6 +3,8 @@
   // Cloudflare builds both the live site (main) and preview versions of every branch.
   "name": "mptennis",
   "compatibility_date": "2026-11-17",
+  // Rebuilds the blog list and sitemap on every deploy.
+  "build": { "command": "node scripts/build-blog.mjs", "watch_dir": "scripts" },
   "main": "worker/index.js",
   "assets": {
     "directory": "./",
