@@ -54,7 +54,8 @@
 
 
   // RALLY Notes sign up: SendFox sticky bar at the top of every page.
-  (function(){
+  // Pages with their own email form set data-no-signup-bar on <body> to skip it.
+  if (!document.body.hasAttribute("data-no-signup-bar")) (function(){
       /* SendFox sticky bar: it pins itself to the top of the screen above everything.
          Measure it and push our menu and page down by its height while it shows. */
       var ro = null, seen = null;

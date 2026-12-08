@@ -25,11 +25,11 @@
   <link rel="stylesheet" href="../theme.css?v=8"/>
 
   <style>
-    /* Calculator — brand-matched (navy/green, not white card) */
+    /* Calculator — brand-matched (light theme) */
     #mpt-sw-calc, #mpt-sw-calc * { box-sizing: border-box; }
     #mpt-sw-calc {
       font-family: 'Montserrat', system-ui, sans-serif;
-      color: rgba(255,255,255,0.92);
+      color: var(--ink);
       max-width: 920px;
       margin: 0 auto;
     }
@@ -74,7 +74,7 @@
       font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.04em;
-      color: rgba(255,255,255,0.78);
+      color: var(--ink);
       margin-bottom: 6px;
     }
     #mpt-sw-calc input,
@@ -82,15 +82,15 @@
       width: 100%;
       padding: 12px 14px;
       border: 1px solid var(--hairline-strong);
-      background: rgba(0,0,0,0.25);
+      background: var(--surface-2);
       color: var(--white);
       font-size: 15px;
       line-height: 1.25;
       font-family: inherit;
       transition: border-color .2s var(--t), background .2s var(--t);
     }
-    #mpt-sw-calc input::placeholder { color: rgba(255,255,255,0.35); }
-    #mpt-sw-calc select option { background: var(--navy-2); color: var(--white); }
+    #mpt-sw-calc input::placeholder { color: #6B7280; }
+    #mpt-sw-calc select option { background: var(--surface); color: var(--white); }
     #mpt-sw-calc input:focus,
     #mpt-sw-calc select:focus {
       outline: none;
@@ -99,13 +99,13 @@
     }
     #mpt-sw-calc .help {
       font-size: 12px;
-      color: rgba(255,255,255,0.5);
+      color: var(--ink-soft);
       margin-top: 8px;
       line-height: 1.5;
     }
     #mpt-sw-calc .leadline {
       font-size: 14px;
-      color: rgba(255,255,255,0.85);
+      color: var(--ink);
       margin-top: 4px;
       font-weight: 500;
     }
@@ -132,11 +132,11 @@
     #mpt-sw-calc .result {
       border: 1px solid var(--hairline);
       padding: 18px 20px;
-      background: rgba(0,0,0,0.25);
+      background: var(--surface-2);
     }
     #mpt-sw-calc .main {
       border-color: var(--green-line);
-      background: linear-gradient(180deg, rgba(126,200,69,0.08), rgba(0,0,0,0.25));
+      background: linear-gradient(180deg, rgba(126,200,69,0.14), var(--surface-2));
       border-left: 3px solid var(--green);
     }
     #mpt-sw-calc .rlabel {
@@ -158,10 +158,21 @@
     #mpt-sw-calc .rvalue.small { font-size: 22px; }
     #mpt-sw-calc .rnote {
       font-size: 13px;
-      color: rgba(255,255,255,0.65);
+      color: var(--ink-soft);
       line-height: 1.5;
     }
-    #mpt-sw-calc .warning { color: #FFB454; }
+    #mpt-sw-calc .warning { color: #9A4D00; }
+    #mpt-sw-calc .ace-next {
+      display: block; padding: 24px; border-radius: 16px;
+      background: var(--ink); color: #F4F2EC;
+    }
+    #mpt-sw-calc .ace-next[hidden] { display: none; }
+    #mpt-sw-calc .ace-next h3 { color: #F4F2EC; font-size: 22px; line-height: 1.2; margin: 0 0 8px; }
+    #mpt-sw-calc .ace-next .ace-sub { font-size: 15px; line-height: 1.5; color: rgba(244,242,236,.82); margin-bottom: 16px; }
+    #mpt-sw-calc .ace-next a {
+      display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px;
+      background: var(--accent); color: var(--ink); font-weight: 700; border-radius: 12px; text-decoration: none;
+    }
     @media (max-width: 760px) {
       #mpt-sw-calc .wrap { padding: 22px; }
       #mpt-sw-calc .grid, #mpt-sw-calc .grid3 { grid-template-columns: 1fr; }
@@ -183,7 +194,7 @@
     <section class="page-section tight">
       <div id="mpt-sw-calc"></div>
 
-      <p style="text-align:center; margin-top:32px; font-size:13px; color:rgba(255,255,255,0.5);">
+      <p style="text-align:center; margin-top:32px; font-size:13px;">
         Want a deeper read? <a href="../blog/racquet-fit-the-stat-that-actually-matters.html" style="color: var(--green);">Read why swingweight matters →</a>
       </p>
     </section>
@@ -356,6 +367,11 @@
               <div class="result">
                 <div class="rlabel">Pro Comparison</div>
                 <div class="rvalue small" id="mpt-pro-value">—</div>
+              </div>
+              <div class="ace-next" id="mpt-ace-next" hidden>
+                <h3 id="mpt-ace-title"></h3>
+                <div class="ace-sub">Ace Racquet Fit tells you what to change: lead tape, strings, tension, or a new frame. Your numbers come with you. Free account.</div>
+                <a id="mpt-ace-link" href="https://www.acetenniscoach.ca/">Ask Ace about my racquet →</a>
               </div>
             </div>
           </form>
@@ -571,6 +587,15 @@
           mount.querySelector('#mpt-hl-note').textContent =
             gripAdj.hl > 0 ? 'Includes a more head-light estimate from your grip setup.' : 'Based on your entered balance point.';
           mount.querySelector('#mpt-pro-value').textContent = proComparison(sw);
+
+          // Hand the result to Ace Racquet Fit so the player does not retype it.
+          var racquetName = model.trim() ? brand + ' ' + model.trim() : (brand === 'Other' ? 'racquet' : brand + ' racquet');
+          var aceMsg = 'I play with a ' + racquetName.slice(0, 60) + '. Strung weight ' + weight + 'g, balance ' + balance +
+            'cm, estimated swingweight ' + Math.round(sw) + '. Is this right for my game, and how should I tune it?';
+          mount.querySelector('#mpt-ace-title').textContent = 'Your swingweight is about ' + Math.round(sw) + '. Is that right for your game?';
+          mount.querySelector('#mpt-ace-link').href = 'https://www.acetenniscoach.ca/?next=racquet&utm_source=mptennis&utm_medium=tool&utm_campaign=swingweight&setup=' +
+            encodeURIComponent(aceMsg) + '#auth-section';
+          mount.querySelector('#mpt-ace-next').hidden = false;
         } catch (err) {
           mount.querySelector('#mpt-sw-note').textContent = 'Something went wrong. Please check your entries and try again.';
         }
