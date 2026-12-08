@@ -55,7 +55,7 @@ ${urls.map(([u, d]) => `  <url><loc>${SITE}${u}</loc>${d ? `<lastmod>${d}</lastm
 // 3. Posts
 const bioBox = `    <!-- cade-bio -->
     <aside class="author-box" aria-label="About the author">
-      <img src="/assets/cade-coaching.jpg" alt="Cade Nadeau, MPTennis" loading="lazy" width="88" height="88"/>
+      <img src="/assets/cade-bio.jpg" alt="Cade Nadeau, MPTennis" loading="lazy" width="88" height="88"/>
       <div>
         <h3>About Cade Nadeau</h3>
         <p>${BIO} He tests the gear on court himself, then tells you who it's really for.</p>
