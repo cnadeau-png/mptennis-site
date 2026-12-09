@@ -1,5 +1,85 @@
 [
   {
+    "slug": "racquet-feels-clunky-swingweight-too-high",
+    "title": "My Racquet Feels Clunky. Is My Swingweight Too High?",
+    "date": "2026-12-09",
+    "category": "Player Questions",
+    "excerpt": "If your racquet feels slow, late on fast balls or tiring after a set, your swingweight may be too high. Here's how to tell and what to try.",
+    "initial": "SW"
+  },
+  {
+    "slug": "best-swingweight-for-4-0-player",
+    "title": "What Swingweight Should a 4.0 Player Use?",
+    "date": "2026-12-09",
+    "category": "Player Questions",
+    "excerpt": "Most 4.0 players do well between 315 and 325 swingweight. Here's how to find the right number for your swing.",
+    "initial": "4.0"
+  },
+  {
+    "slug": "make-light-racquet-play-like-heavier-model",
+    "title": "How Do I Add Weight to a Light Racquet So It Plays Like the Heavier Model?",
+    "date": "2026-12-09",
+    "category": "Player Questions",
+    "excerpt": "Add lead tape in the head and the handle, a little at a time, to make a light racquet play like its heavier version.",
+    "initial": "LT"
+  },
+  {
+    "slug": "counterbalance-lead-tape-in-hoop",
+    "title": "Do I Need to Counterbalance Lead Tape in the Hoop?",
+    "date": "2026-12-09",
+    "category": "Player Questions",
+    "excerpt": "Weight in the head makes a racquet more head heavy. Here's when to add weight in the handle to bring the balance back.",
+    "initial": "CB"
+  },
+  {
+    "slug": "low-vs-high-string-tension-control",
+    "title": "Low Tension vs High Tension: Which Gives More Control in Matches?",
+    "date": "2026-12-09",
+    "category": "Player Questions",
+    "excerpt": "Lower tension gives power and a higher launch. Higher tension gives a lower, more controlled ball. Here's how to pick for match play.",
+    "initial": "LB"
+  },
+  {
+    "slug": "string-that-lasts-longer-breaking-strings",
+    "title": "I Break Strings in 2 Hours. What String Lasts Longer?",
+    "date": "2026-12-09",
+    "category": "Player Questions",
+    "excerpt": "Breaking strings fast? Go thicker, go round, or go hybrid. Here's how to pick a string that lasts.",
+    "initial": "ST"
+  },
+  {
+    "slug": "restring-before-or-after-flight",
+    "title": "Should I Restring Before or After a Flight?",
+    "date": "2026-12-09",
+    "category": "Player Questions",
+    "excerpt": "Nobody can say exactly how much tension you'll lose while you travel. Here's how to plan your stringing for a tournament trip.",
+    "initial": "FLY"
+  },
+  {
+    "slug": "serve-gets-tight-in-matches",
+    "title": "Why Does My Serve Get Tight and Flat in Matches?",
+    "date": "2026-12-09",
+    "category": "Player Questions",
+    "excerpt": "Nerves make you grip harder and swing shorter. Here's why your serve goes flat under pressure and how to fix it.",
+    "initial": "SV"
+  },
+  {
+    "slug": "adult-beginner-racquet-drop-serve",
+    "title": "How Do Adult Beginners Learn Racquet Drop on the Serve?",
+    "date": "2026-12-09",
+    "category": "Player Questions",
+    "excerpt": "Racquet drop isn't forced. It comes from a continental grip, a loose arm and a throwing motion. Drills that help adult beginners.",
+    "initial": "RD"
+  },
+  {
+    "slug": "wilson-blade-vs-head-speed-topspin",
+    "title": "Blade or Speed: Which Fits a Topspin Baseliner?",
+    "date": "2026-12-09",
+    "category": "Player Questions",
+    "excerpt": "The Speed gives easier power and spin. The Blade gives more control and feel. Here's which one fits a topspin baseliner.",
+    "initial": "VS"
+  },
+  {
     "slug": "head-speed-sinner-review",
     "title": "Head Speed Sinner Review: It Will Make You Play Worse (And I Still Love It)",
     "date": "2026-12-07",
