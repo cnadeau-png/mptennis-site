@@ -43,7 +43,7 @@ write('blog/index.html', between(read('blog/index.html'), 'posts', cards));
 
 // 2. Sitemap
 const own = posts.filter(p => !p.external);
-const urls = [['/'], ['/blog/', own[0]?.date], ['/ask-us/'], ['/tools/swingweight-estimator'], ['/tools/swingweight-calculator'], ['/shop/'],
+const urls = [['/'], ['/blog/', own[0]?.date], ['/ask-us/'], ['/rally-notes/'], ['/tools/swingweight-estimator'], ['/tools/swingweight-calculator'], ['/shop/'],
   ...own.map(p => [`/blog/${p.slug}`, p.updated || p.date])];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Built by scripts/build-blog.mjs. Do not edit by hand. -->

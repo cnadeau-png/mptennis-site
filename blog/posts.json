@@ -5,7 +5,8 @@
     "date": "2026-12-09",
     "category": "Player Questions",
     "excerpt": "If your racquet feels slow, late on fast balls or tiring after a set, your swingweight may be too high. Here's how to tell and what to try.",
-    "initial": "SW"
+    "initial": "SW",
+    "cover": "/assets/blog/racquet-feels-clunky-swingweight-too-high.jpg"
   },
   {
     "slug": "best-swingweight-for-4-0-player",
@@ -13,7 +14,8 @@
     "date": "2026-12-09",
     "category": "Player Questions",
     "excerpt": "Most 4.0 players do well between 315 and 325 swingweight. Here's how to find the right number for your swing.",
-    "initial": "4.0"
+    "initial": "4.0",
+    "cover": "/assets/blog/best-swingweight-for-4-0-player.jpg"
   },
   {
     "slug": "make-light-racquet-play-like-heavier-model",
@@ -21,7 +23,8 @@
     "date": "2026-12-09",
     "category": "Player Questions",
     "excerpt": "Add lead tape in the head and the handle, a little at a time, to make a light racquet play like its heavier version.",
-    "initial": "LT"
+    "initial": "LT",
+    "cover": "/assets/blog/make-light-racquet-play-like-heavier-model.jpg"
   },
   {
     "slug": "counterbalance-lead-tape-in-hoop",
@@ -29,7 +32,8 @@
     "date": "2026-12-09",
     "category": "Player Questions",
     "excerpt": "Weight in the head makes a racquet more head heavy. Here's when to add weight in the handle to bring the balance back.",
-    "initial": "CB"
+    "initial": "CB",
+    "cover": "/assets/blog/counterbalance-lead-tape-in-hoop.jpg"
   },
   {
     "slug": "low-vs-high-string-tension-control",
@@ -37,7 +41,8 @@
     "date": "2026-12-09",
     "category": "Player Questions",
     "excerpt": "Lower tension gives power and a higher launch. Higher tension gives a lower, more controlled ball. Here's how to pick for match play.",
-    "initial": "LB"
+    "initial": "LB",
+    "cover": "/assets/blog/low-vs-high-string-tension-control.jpg"
   },
   {
     "slug": "string-that-lasts-longer-breaking-strings",
@@ -45,7 +50,8 @@
     "date": "2026-12-09",
     "category": "Player Questions",
     "excerpt": "Breaking strings fast? Go thicker, go round, or go hybrid. Here's how to pick a string that lasts.",
-    "initial": "ST"
+    "initial": "ST",
+    "cover": "/assets/blog/string-that-lasts-longer-breaking-strings.jpg"
   },
   {
     "slug": "restring-before-or-after-flight",
@@ -53,7 +59,8 @@
     "date": "2026-12-09",
     "category": "Player Questions",
     "excerpt": "Nobody can say exactly how much tension you'll lose while you travel. Here's how to plan your stringing for a tournament trip.",
-    "initial": "FLY"
+    "initial": "FLY",
+    "cover": "/assets/blog/restring-before-or-after-flight.jpg"
   },
   {
     "slug": "serve-gets-tight-in-matches",
@@ -61,7 +68,8 @@
     "date": "2026-12-09",
     "category": "Player Questions",
     "excerpt": "Nerves make you grip harder and swing shorter. Here's why your serve goes flat under pressure and how to fix it.",
-    "initial": "SV"
+    "initial": "SV",
+    "cover": "/assets/blog/serve-gets-tight-in-matches.jpg"
   },
   {
     "slug": "adult-beginner-racquet-drop-serve",
@@ -69,7 +77,8 @@
     "date": "2026-12-09",
     "category": "Player Questions",
     "excerpt": "Racquet drop isn't forced. It comes from a continental grip, a loose arm and a throwing motion. Drills that help adult beginners.",
-    "initial": "RD"
+    "initial": "RD",
+    "cover": "/assets/blog/adult-beginner-racquet-drop-serve.jpg"
   },
   {
     "slug": "wilson-blade-vs-head-speed-topspin",
@@ -77,7 +86,8 @@
     "date": "2026-12-09",
     "category": "Player Questions",
     "excerpt": "The Speed gives easier power and spin. The Blade gives more control and feel. Here's which one fits a topspin baseliner.",
-    "initial": "VS"
+    "initial": "VS",
+    "cover": "/assets/blog/wilson-blade-vs-head-speed-topspin.jpg"
   },
   {
     "slug": "head-speed-sinner-review",
