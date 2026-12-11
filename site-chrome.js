@@ -24,7 +24,7 @@
           <li><a href="${base}ask-us/">Ask Us</a></li>
           <li><a href="${base}./#about">About</a></li>
         </ul>
-        <a href="https://youtube.com/@mptennis?sub_confirmation=1" target="_blank" rel="noopener" class="lnav-sub">Subscribe</a>
+        <a href="${base}rally-notes/" class="lnav-sub">Free Friday Email</a>
         <button class="lnav-menu" id="nav-hamburger" aria-expanded="false" aria-controls="lnav-links">Menu</button>
       </div>
     </header>`;
@@ -36,7 +36,8 @@
       <div class="lfoot-inner">
         <a href="${base}./" aria-label="MPTennis home">${logo(18)}</a>
         <nav>
-          <a href="https://youtube.com/@mptennis" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://youtube.com/@mptennis?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
+          <a href="${base}rally-notes/">RALLY Notes</a>
           <a href="https://www.instagram.com/mptennisnb/" target="_blank" rel="noopener">Instagram</a>
           <a href="https://www.facebook.com/mptennisnb" target="_blank" rel="noopener">Facebook</a>
           <a href="${base}blog/">Blog</a>
