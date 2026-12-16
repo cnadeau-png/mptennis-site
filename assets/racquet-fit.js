@@ -135,8 +135,15 @@
     c.appendChild(el('p', 'fit-best', 'Best for: ' + r.bestFor));
     if (cmp) c.appendChild(el('p', 'fit-compare', cmp));
     var row = el('div', 'fit-buyrow');
-    row.appendChild(buy(r.url, 'See price at Tenniszon'));
-    row.appendChild(el('span', 'fit-coupon', 'Code ' + COUPON + ' = 10% off'));
+    var host = ''; try { host = new URL(r.url).hostname; } catch (e) {}
+    if (/tenniszon/.test(host)) {
+      row.appendChild(buy(r.url, 'See price at Tenniszon'));
+      row.appendChild(el('span', 'fit-coupon', 'Code ' + COUPON + ' = 10% off'));
+    } else if (/tennis-warehouse/.test(host)) {
+      row.appendChild(buy(r.url, 'See price at Tennis Warehouse'));
+    } else {
+      row.appendChild(buy(r.url, 'See this racquet'));
+    }
     c.appendChild(row);
     return c;
   }
