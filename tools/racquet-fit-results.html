@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Your Racquet Fit Results · MPTennis</title>
+  <meta name="description" content="Your top 3 racquet matches and string setup from the MPTennis Racquet Fit quiz."/>
+  <meta name="robots" content="noindex, follow"/>
+  <link rel="canonical" href="https://mptennis.ca/tools/racquet-fit-results"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Your Racquet Fit Results · MPTennis"/>
+  <meta property="og:description" content="Your top 3 racquet matches and string setup from the MPTennis Racquet Fit quiz."/>
+  <meta property="og:image" content="https://mptennis.ca/assets/og-cover-2026.jpg"/>
+  <meta property="og:url" content="https://mptennis.ca/tools/racquet-fit-results"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" href="../assets/favicon.ico"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../styles.css?v=10"/>
+  <link rel="stylesheet" href="../pages.css?v=1"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../theme.css?v=9"/>
+  <style>
+    .fit-wrap { max-width: 720px; margin: 0 auto; }
+    .fit-panel { background: var(--surface); border: 1px solid var(--hairline); border-radius: 20px; padding: 28px; box-shadow: 0 10px 30px rgba(10,22,40,.06); }
+    .fit-progress { font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--green); }
+    .fit-bar { height: 6px; background: var(--surface-2); border-radius: 99px; margin: 10px 0 20px; overflow: hidden; }
+    .fit-bar span { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+    .fit-q { font-size: clamp(22px, 4vw, 30px); margin: 0 0 18px; color: var(--ink); }
+    .fit-opts { display: grid; gap: 10px; }
+    .fit-opt { text-align: left; font: 600 17px var(--font); color: var(--ink); background: var(--surface-2); border: 1px solid var(--hairline); border-radius: 14px; padding: 16px 18px; cursor: pointer; min-height: 56px; }
+    .fit-opt:hover, .fit-opt:focus-visible { border-color: var(--green); background: var(--green-soft); outline: none; }
+    .fit-back { margin-top: 16px; background: none; border: 0; color: var(--ink-soft); font: 600 14px var(--font); cursor: pointer; }
+    .fit-card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 18px; padding: 22px; margin-bottom: 14px; }
+    .fit-rank { font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--green); }
+    .fit-card h3 { margin: 6px 0 4px; font-size: 24px; color: var(--ink); }
+    .fit-specs { font-family: var(--mono); font-size: 13px; color: var(--ink-soft); margin: 0 0 10px; }
+    .fit-card p { color: var(--muted); line-height: 1.55; }
+    .fit-best { font-weight: 600; }
+    .fit-buyrow { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 14px; }
+    .fit-buy { background: var(--accent); color: var(--ink); font-weight: 800; padding: 14px 20px; border-radius: 12px; text-decoration: none; }
+    .fit-coupon { font-family: var(--mono); font-size: 13px; background: var(--green-soft); color: var(--green); padding: 6px 10px; border-radius: 8px; }
+    .fit-h { font-size: 22px; margin: 28px 0 12px; color: var(--ink); }
+    .fit-next { display: grid; gap: 10px; margin-top: 26px; }
+    .fit-next-btn { display: block; text-align: center; padding: 16px; border-radius: 14px; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; }
+    .fit-next-btn.alt { background: var(--surface); color: var(--ink); border: 1px solid var(--hairline-strong); }
+    .fit-loading { color: var(--ink-soft); }
+    #fit-form { min-height: 150px; }
+    #fit-form .sendfox-embed, #fit-form .sendfox-embed-card { max-width: none !important; width: 100% !important; margin: 0 !important; }
+    #fit-form .sendfox-embed-card { padding: 0 !important; border: 0 !important; box-shadow: none !important; background: transparent !important; }
+    #fit-form :is(label, input, button) { font-family: var(--font) !important; }
+    #fit-form input[name="email"] { min-height: 52px; font-size: 16px !important; }
+    #fit-form button { background: var(--accent) !important; color: var(--ink) !important; min-height: 52px; font-size: 16px !important; font-weight: 700 !important; border-radius: 12px !important; }
+  </style>
+</head>
+<body class="page" data-base="../" data-no-signup-bar>
+  <div data-site-nav></div>
+  <main>
+    <header class="page-hero">
+      <div class="eyebrow">Racquet Fit · Your results</div>
+      <h1>Your racquet matches</h1>
+      <p class="lede">Picked for your level, swing, misses and arm. Use code MPTENNIS10 for 10% off at Tenniszon.</p>
+    </header>
+    <section class="page-section tight">
+      <div class="fit-wrap">
+        <div id="fit-full"><p class="fit-loading">Loading your results...</p></div>
+        <div class="fit-panel" id="fit-empty" hidden>
+          <h2 class="fit-q">We couldn't find your answers on this device.</h2>
+          <p>Take the 5 question quiz again and your full results will show here.</p>
+          <p><a class="fit-buy" href="racquet-fit" style="display:inline-block;margin-top:10px;">Take the Racquet Fit quiz</a></p>
+        </div>
+      </div>
+    </section>
+    <script src="../assets/racquet-fit.js?v=1"></script>
+    <script>
+      (function () {
+        var empty = document.getElementById('fit-empty'), full = document.getElementById('fit-full');
+        MPTFitFull(full, empty);
+        if (!empty.hidden) full.hidden = true;
+      })();
+    </script>
+  </main>
+  <div data-site-footer></div>
+  <script src="../site-chrome.js?v=15"></script>
+</body>
+</html>
