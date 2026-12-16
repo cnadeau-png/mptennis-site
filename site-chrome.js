@@ -19,7 +19,7 @@
           <li><a href="${base}./#gear">Gear Tests</a></li>
           <li><a href="${base}./#matches">On Court</a></li>
           <li><a href="${base}blog/">Blog</a></li>
-          <li><a href="${base}tools/swingweight-estimator">Tools</a></li>
+          <li><a href="${base}tools/racquet-fit">Racquet Fit</a></li>
           <li><a href="${base}shop/">Shop</a></li>
           <li><a href="${base}ask-us/">Ask Us</a></li>
           <li><a href="${base}./#about">About</a></li>
