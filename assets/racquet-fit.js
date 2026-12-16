@@ -39,6 +39,7 @@
     var swTarget = ({ beginner: 300, intermediate: 312, competitive: 322, advanced: 330 }[ans.level] || 318)
       + ({ 'big-fast': 6, compact: -6 }[ans.swing] || 0);
     var level = ans.level === 'advanced' ? ['advanced', 'college'] : [ans.level];
+    var own = matchOwn(data, ans.current);
     var arm = ans.arm === 'yes' ? 3 : ans.arm === 'sometimes' ? 1 : 0;
     var list = data.racquets.map(function (r) {
       var s = 0;
@@ -52,6 +53,9 @@
       if (arm && r.priorities.indexOf('comfort') > -1) s += arm;
       if (ans.arm === 'yes' && r.swingweight > 330) s -= 2;
       s -= Math.abs((r.swingweight || swTarget) - swTarget) / 8;
+      if (ans.feel === 'heavy' && r.swingweight < swTarget) s += 1;
+      if (ans.feel === 'light' && r.swingweight > swTarget) s += 1;
+      if (own && r.id === own.id) s -= 100;
       return { r: r, s: s };
     });
     list.sort(function (a, b) { return b.s - a.s; });
@@ -61,6 +65,37 @@
       if (picks.length < 3 && (brands[x.r.brand] || 0) < 2) { picks.push(x.r); brands[x.r.brand] = (brands[x.r.brand] || 0) + 1; }
     });
     return picks;
+  }
+
+  // Best guess at their racquet from what they typed. Used only for specs, never shown as a pick.
+  function norm(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function matchOwn(data, typed) {
+    var t = norm(typed); if (t.length < 3) return null;
+    var words = t.split(' ').filter(function (w) { return w.length > 1 && ['the', 'old', 'new', 'my'].indexOf(w) < 0; });
+    var best = null, bestN = 0;
+    data.racquets.forEach(function (r) {
+      var name = norm(r.brand + ' ' + r.model), n = 0;
+      words.forEach(function (w) { if (name.indexOf(w) > -1) n += /\d/.test(w) ? 2 : 1; });
+      if (n > bestN) { bestN = n; best = r; }
+    });
+    var need = Math.min(2, words.length);
+    return bestN >= need ? best : null;
+  }
+
+  function compareLine(r, ans, own) {
+    if (!ans.current) return null;
+    var name = ans.current.replace(/^\s*(my|an|a|the)\s+/i, '');
+    if (own) {
+      var d = r.swingweight - own.swingweight;
+      var sw = Math.abs(d) < 4 ? 'About the same swingweight (' + own.swingweight + ' vs ' + r.swingweight + ').'
+        : (d < 0 ? Math.abs(d) + ' points easier to swing' : d + ' points more mass behind the ball') + ' (swingweight ' + own.swingweight + ' → ' + r.swingweight + ').';
+      var head = r.headSize !== own.headSize ? ' Head size ' + own.headSize + ' → ' + r.headSize + (r.headSize > own.headSize ? ', more forgiving.' : ', more precise.') : '';
+      return 'Vs your ' + name + ' (current model specs): ' + sw + head;
+    }
+    var tip = ans.feel === 'heavy' ? (r.swingweight <= 318 ? 'should feel quicker than your ' + name + ', which helps if you are late.' : 'is not a light frame, so pair it with a slightly lower tension.')
+      : ans.feel === 'light' ? (r.swingweight >= 320 ? 'should feel more solid than your ' + name + ' on big balls.' : 'is easy to swing. Add lead tape at 3 and 9 if it feels light.')
+      : 'has a swingweight of ' + r.swingweight + '. Demo it next to your ' + name + ' and feel the difference.';
+    return 'Vs your ' + name + ': this one ' + tip.replace(' than your ' + name, ' than yours').replace(' next to your ' + name, ' next to yours');
   }
 
   function strings(data, ans) {
@@ -86,13 +121,14 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function buy(url, label) { var a = el('a', 'fit-buy', label); a.href = url; a.target = '_blank'; a.rel = 'noopener sponsored'; return a; }
 
-  function racquetCard(r, rank) {
+  function racquetCard(r, rank, cmp) {
     var c = el('div', 'fit-card');
     c.appendChild(el('div', 'fit-rank', rank === 1 ? 'Your best match' : 'Match #' + rank));
     c.appendChild(el('h3', null, r.brand + ' ' + r.model));
     c.appendChild(el('p', 'fit-specs', r.headSize + ' sq in · ' + r.weight + 'g · swingweight ' + r.swingweight + ' · ' + r.pattern));
     c.appendChild(el('p', null, r.description));
     c.appendChild(el('p', 'fit-best', 'Best for: ' + r.bestFor));
+    if (cmp) c.appendChild(el('p', 'fit-compare', cmp));
     var row = el('div', 'fit-buyrow');
     row.appendChild(buy(r.url, 'See price at Tenniszon'));
     row.appendChild(el('span', 'fit-coupon', 'Code ' + COUPON + ' = 10% off'));
@@ -128,23 +164,36 @@
   // Quiz page
   window.MPTFitQuiz = function (root, onDone) {
     var ans = {}, i = 0;
+    function next() {
+      i++;
+      while (i < QUESTIONS.length && QUESTIONS[i].only && !QUESTIONS[i].only(ans)) i++;
+      if (i < QUESTIONS.length) render(); else { try { localStorage.setItem(KEY, JSON.stringify(ans)); } catch (e) {} onDone(ans); }
+    }
     function render() {
       root.replaceChildren();
       var q = QUESTIONS[i];
-      root.appendChild(el('div', 'fit-progress', 'Question ' + (i + 1) + ' of ' + QUESTIONS.length));
+      root.appendChild(el('div', 'fit-progress', 'Question ' + (i + 1) + ' of ' + (ans.current ? QUESTIONS.length : QUESTIONS.length - 1)));
       var bar = el('div', 'fit-bar'); var fill = el('span'); fill.style.width = ((i) / QUESTIONS.length * 100) + '%'; bar.appendChild(fill); root.appendChild(bar);
       root.appendChild(el('h2', 'fit-q', q.q));
       var opts = el('div', 'fit-opts');
-      q.a.forEach(function (o) {
+      if (q.type === 'text') {
+        if (q.hint) root.appendChild(el('p', 'fit-hint', q.hint));
+        var inp = el('input', 'fit-input'); inp.type = 'text'; inp.maxLength = 60; inp.placeholder = 'e.g. Babolat Pure Drive'; inp.value = ans[q.id] || '';
+        inp.setAttribute('aria-label', q.q);
+        var go = el('button', 'fit-opt fit-go', 'Next'); go.type = 'button';
+        var skip = el('button', 'fit-opt', "Skip. I don't have one or don't know"); skip.type = 'button';
+        function done(v) { ans[q.id] = v; if (!v) delete ans.feel; next(); }
+        go.addEventListener('click', function () { done(inp.value.trim()); });
+        inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') done(inp.value.trim()); });
+        skip.addEventListener('click', function () { done(''); });
+        opts.appendChild(inp); opts.appendChild(go); opts.appendChild(skip);
+      } else q.a.forEach(function (o) {
         var b = el('button', 'fit-opt', o[1]); b.type = 'button';
-        b.addEventListener('click', function () {
-          ans[q.id] = o[0]; i++;
-          if (i < QUESTIONS.length) render(); else { try { localStorage.setItem(KEY, JSON.stringify(ans)); } catch (e) {} onDone(ans); }
-        });
+        b.addEventListener('click', function () { ans[q.id] = o[0]; next(); });
         opts.appendChild(b);
       });
       root.appendChild(opts);
-      if (i > 0) { var back = el('button', 'fit-back', '← Back'); back.type = 'button'; back.addEventListener('click', function () { i--; render(); }); root.appendChild(back); }
+      if (i > 0) { var back = el('button', 'fit-back', '← Back'); back.type = 'button'; back.addEventListener('click', function () { i--; while (i > 0 && QUESTIONS[i].only && !QUESTIONS[i].only(ans)) i--; render(); }); root.appendChild(back); }
     }
     render();
   };
@@ -153,7 +202,8 @@
     root.replaceChildren(el('p', 'fit-loading', 'Finding your racquet...'));
     return loadData().then(function (data) {
       var p = score(data, ans);
-      root.replaceChildren(racquetCard(p[0], 1));
+      var own = matchOwn(data, ans.current);
+      root.replaceChildren(racquetCard(p[0], 1, compareLine(p[0], ans, own)));
     });
   };
 
@@ -163,7 +213,8 @@
     loadData().then(function (data) {
       root.replaceChildren();
       root.appendChild(el('h2', 'fit-h', 'Your top 3 racquets'));
-      score(data, ans).forEach(function (r, k) { root.appendChild(racquetCard(r, k + 1)); });
+      var own = matchOwn(data, ans.current);
+      score(data, ans).forEach(function (r, k) { root.appendChild(racquetCard(r, k + 1, compareLine(r, ans, own))); });
       root.appendChild(el('h2', 'fit-h', 'Your string setup'));
       strings(data, ans).forEach(function (s) { root.appendChild(stringCard(s, ans)); });
       root.appendChild(nextSteps('results'));

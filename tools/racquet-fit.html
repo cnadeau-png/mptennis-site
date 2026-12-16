@@ -45,6 +45,10 @@
     .fit-next { display: grid; gap: 10px; margin-top: 26px; }
     .fit-next-btn { display: block; text-align: center; padding: 16px; border-radius: 14px; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; }
     .fit-next-btn.alt { background: var(--surface); color: var(--ink); border: 1px solid var(--hairline-strong); }
+    .fit-input { font: 500 17px var(--font); padding: 16px 18px; border-radius: 14px; border: 1px solid var(--hairline-strong); min-height: 56px; width: 100%; box-sizing: border-box; }
+    .fit-go { background: var(--accent) !important; text-align: center !important; }
+    .fit-hint { color: var(--ink-soft); margin: -8px 0 14px; }
+    .fit-compare { background: var(--green-soft); border-left: 3px solid var(--green); padding: 10px 12px; border-radius: 8px; color: var(--ink) !important; font-weight: 600; }
     .fit-loading { color: var(--ink-soft); }
     #fit-form { min-height: 150px; }
     #fit-form .sendfox-embed, #fit-form .sendfox-embed-card { max-width: none !important; width: 100% !important; margin: 0 !important; }
@@ -60,7 +64,7 @@
     <header class="page-hero">
       <div class="eyebrow">Free Tool · Racquet Fit</div>
       <h1>Which racquet fits you?</h1>
-      <p class="lede">Answer 5 quick questions. Get the racquet Cade would pick for your game, from 65 current frames. Free, no sign up to see your match.</p>
+      <p class="lede">Answer a few quick questions. Get the racquet Cade would pick for your game, from 65 current frames. Free, no sign up to see your match.</p>
     </header>
     <section class="page-section tight">
       <div class="fit-wrap">
@@ -85,7 +89,7 @@
         </div>
       </div>
     </section>
-    <script src="../assets/racquet-fit.js?v=1"></script>
+    <script src="../assets/racquet-fit.js?v=2"></script>
     <script>
       (function () {
         var quiz = document.getElementById('fit-quiz'), after = document.getElementById('fit-after');
