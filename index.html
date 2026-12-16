@@ -239,7 +239,8 @@
     /* Featured video */
     .embed{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--navy);box-shadow:0 20px 40px rgba(10,22,40,.15)}
     .embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-    .under-embed{margin-top:18px}
+    .under-embed{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;row-gap:12px}
+    @media (max-width:600px){.under-embed{flex-direction:column;align-items:flex-start}.under-embed .ace-sep{display:none}}
 
     /* Video grid */
     .vgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;perspective:1000px}
@@ -437,7 +438,7 @@
             <p>Before Cade switches, a racquet has to hold up in real points. Here's the test the Head Boom Pro 98 went through, and how to run it on your own shots.</p>
           </div>
           <div class="embed"><iframe id="latest-frame" src="https://www.youtube.com/embed/_ifBM0PsE-w?rel=0&modestbranding=1" title="The Test a Racquet Has to Pass Before I Switch (Head Boom Pro 98)" loading="lazy" allowfullscreen></iframe></div>
-          <div class="under-embed" id="latest-under"><a class="tlink" href="blog/how-to-test-a-tennis-racquet-head-boom-pro-98">Read the write up →</a></div>
+          <div class="under-embed" id="latest-under"><a class="tlink" href="blog/how-to-test-a-tennis-racquet-head-boom-pro-98">Read the write up →</a><span class="ace-sep" style="opacity:.4;margin:0 10px">·</span><a class="tlink" href="https://www.acetenniscoach.ca/?next=racquet&amp;utm_source=mptennis&amp;utm_medium=home&amp;utm_campaign=latest-video&amp;utm_content=racquet&amp;setup=Could%20my%20racquet%20be%20holding%20me%20back%3F%20My%20racquet%20and%20level%3A%20" target="_blank" rel="noopener">Is it your racquet? Ask Ace →</a></div>
         </div>
       </div>
     </section>
@@ -657,9 +658,10 @@
       var h = head.querySelector("h2"), p = head.querySelector("p");
       h.innerHTML = "New on the <em>channel</em>.";
       p.textContent = v.title;
-      under.innerHTML = v.post
+      var ace = under.querySelector('.ace-sep') ? under.querySelector('.ace-sep').outerHTML + under.querySelector('.ace-sep').nextElementSibling.outerHTML : '';
+      under.innerHTML = (v.post
         ? '<a class="tlink" href="' + v.post + '">Read the write up \u2192</a>'
-        : '<a class="tlink" href="https://youtube.com/@mptennis?sub_confirmation=1" target="_blank" rel="noopener">Subscribe for the next one \u2192</a>';
+        : '<a class="tlink" href="https://youtube.com/@mptennis?sub_confirmation=1" target="_blank" rel="noopener">Subscribe for the next one \u2192</a>') + ace;
     }).catch(function(){});
   })();
   </script>
