@@ -92,8 +92,8 @@
     var name = ans.current.replace(/^\s*(my|an|a|the)\s+/i, '');
     if (own) {
       var d = r.swingweight - own.swingweight;
-      var sw = Math.abs(d) < 4 ? 'About the same swingweight (' + own.swingweight + ' vs ' + r.swingweight + ').'
-        : (d < 0 ? Math.abs(d) + ' points easier to swing' : d + ' points more mass behind the ball') + ' (swingweight ' + own.swingweight + ' → ' + r.swingweight + ').';
+      var a = Math.abs(d), how = a < 6 ? 'Swings about the same as' : a < 10 ? (d < 0 ? 'A little easier to swing than' : 'A little more solid than') : (d < 0 ? 'Noticeably easier to swing than' : 'Noticeably more solid and stable than');
+      var sw = how + ' yours (swingweight ' + own.swingweight + ' → ' + r.swingweight + '. A change under 6 is hard to feel; 10 or more you will notice).';
       var head = r.headSize !== own.headSize ? ' Head size ' + own.headSize + ' → ' + r.headSize + (r.headSize > own.headSize ? ', more forgiving.' : ', more precise.') : '';
       return 'Vs your ' + name + ' (current model specs): ' + sw + head;
     }
