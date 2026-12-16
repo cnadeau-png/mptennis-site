@@ -32,7 +32,12 @@
       ['all-court', 'Mix it up, come to net'],
       ['big-server', 'Big serve, first strike'],
       ['counterpuncher', 'Get everything back'],
-      ['flat-striker', 'Hit flat and hard']] }
+      ['flat-striker', 'Hit flat and hard']] },
+    { id: 'current', type: 'text', q: 'What racquet do you use now?', hint: 'Optional. Type it the way you would say it, like "Pure Drive" or "old Head Prestige".' },
+    { id: 'feel', q: 'How does your racquet feel to swing?', only: function (a) { return !!a.current; }, a: [
+      ['heavy', 'Heavy. I am often late'],
+      ['right', 'About right'],
+      ['light', 'Light. It gets pushed around']] }
   ];
 
   function score(data, ans) {
