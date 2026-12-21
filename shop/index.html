@@ -39,17 +39,33 @@
 .sx-bullets li::before { content:"✓"; position:absolute; left:0; color:var(--green); font-weight:800; }
 .sx-btn { display:inline-block; background:var(--green); color:#fff !important; font-weight:800; font-size:14px; letter-spacing:.04em; text-transform:uppercase; padding:14px 24px; border-radius:6px; text-decoration:none; white-space:nowrap; }
 .sx-btn:hover { opacity:.9; }
+/* tighter spacing */
+.page-hero { padding-top:64px !important; padding-bottom:20px !important; }
+.page-section.tight { padding-top:8px !important; }
+.pick { margin:0 0 28px; }
+.sx-feature { margin-bottom:32px; gap:28px; padding:22px !important; }
+.sx-feature h2 { margin:8px 0 8px; }
+.sx-feature .sx-bullets { margin:12px 0 16px; }
+.sx-quote { margin-top:16px; }
+.shop-h { margin:36px 0 12px; }
+.shop-sub { margin:-2px 0 14px; }
+.sx-row { display:grid !important; grid-template-columns:180px 1fr auto; align-items:center; gap:20px; padding:14px 18px 14px 14px !important; margin:0 0 10px; }
+.sx-row h3 { margin:6px 0 4px; }
+.sx-thumb { width:180px; border-radius:6px; display:block; }
+.sx-stack { gap:0; }
+.shop-grid { margin-top:0 !important; }
+@media (max-width:760px){ .sx-row{grid-template-columns:1fr !important;} .sx-thumb{width:100%;} }
 </style>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
   <title>Shop · Training Plans and Gear · MPTennis</title>
-  <meta name="description" content="The racquets, strings, and gear Cade and the MPTennis team actually use and recommend. Curated, honest, and built for club players and juniors."/>
+  <meta name="description" content="The racquets, strings, and gear the MPTennis Team actually uses and recommend. Curated, honest, and built for club players and juniors."/>
   <meta name="robots" content="index, follow, max-image-preview:large"/>
   <link rel="canonical" href="https://mptennis.ca/shop/"/>
   <meta property="og:type" content="website"/>
   <meta property="og:title" content="MPTennis Shop · Gear we actually use"/>
-  <meta property="og:description" content="Curated tennis gear recommendations from Cade Nadeau and the MPTennis team."/>
+  <meta property="og:description" content="Curated tennis gear recommendations from the MPTennis Team."/>
   <meta property="og:image" content="https://mptennis.ca/assets/og-cover-2026.jpg"/>
   <meta property="og:url" content="https://mptennis.ca/shop/"/>
   <meta name="twitter:card" content="summary_large_image"/>
@@ -71,7 +87,7 @@
     <header class="page-hero">
       <div class="eyebrow">The MPTennis Shop</div>
       <h1>Stop guessing. Start winning.</h1>
-      <p class="lede">Training plans built by Cade and the MPTennis team for club players and junior families. Plus the gear partners we trust.</p>
+      <p class="lede">Training plans built by the MPTennis Team for club players and junior families. Plus the gear partners we trust.</p>
     </header>
 
     <section class="page-section tight">
@@ -108,7 +124,8 @@
 
       <h2 class="shop-h" id="free"><span></span>Start free</h2>
       <article class="sx-row">
-        <div><span class="sx-pill">Free</span><h3>7 Drills to Win More Matches in 30 Days</h3><p class="sx-why">The drills we use with UNB Reds players, juniors and club players. Video demos plus a Game Style Worksheet.</p></div>
+        <img class="sx-thumb" src="../assets/7-drills-cover.webp" alt="7 Drills" loading="lazy"/>
+        <div class="sx-text"><span class="sx-pill">Free</span><h3>7 Drills to Win More Matches in 30 Days</h3><p class="sx-why">The drills we use with UNB Reds players, juniors and club players. Video demos plus a Game Style Worksheet.</p></div>
         <a href="https://chrismptennis.gumroad.com/l/7drills" target="_blank" rel="noopener" class="sx-btn">Get it free →</a>
       </article>
 
@@ -116,11 +133,13 @@
       <p class="shop-sub">We work with competitive juniors building toward college tennis. These guides show your family the path.</p>
       <div class="sx-stack">
         <article class="sx-row">
-          <div><span class="sx-pill">Course</span><h3>The College Tennis Blueprint</h3><p class="sx-why">Recruiting step by step: build a profile coaches read, find schools that fit and contact coaches the right way.</p></div>
+          <img class="sx-thumb" src="../assets/college-blueprint-cover.webp" alt="The College Tennis Blueprint" loading="lazy"/>
+          <div class="sx-text"><span class="sx-pill">Course</span><h3>The College Tennis Blueprint</h3><p class="sx-why">Recruiting step by step: build a profile coaches read, find schools that fit and contact coaches the right way.</p></div>
           <div class="sx-buy"><span class="sx-price">$40 <small>USD</small></span><a href="https://chrismptennis.gumroad.com/l/adqnj" target="_blank" rel="noopener" class="sx-btn">Get the course →</a></div>
         </article>
         <article class="sx-row">
-          <div><span class="sx-pill">Ebook</span><h3>Small Town To NCAA</h3><p class="sx-why">How Cade went from a small Canadian town to NCAA captain. A 29 page guide on the pro athlete mindset, with a bonus for tennis parents.</p></div>
+          <img class="sx-thumb" src="../assets/small-town-ncaa-cover.webp" alt="Small Town To NCAA" loading="lazy"/>
+          <div class="sx-text"><span class="sx-pill">Ebook</span><h3>Small Town To NCAA</h3><p class="sx-why">How a kid from a small Canadian town became an NCAA captain. A 29 page guide on the pro athlete mindset, with a bonus for tennis parents.</p></div>
           <div class="sx-buy"><span class="sx-price">$5 <small>USD</small></span><a href="https://chrismptennis.gumroad.com/l/thnqo" target="_blank" rel="noopener" class="sx-btn">Get the ebook →</a></div>
         </article>
       </div>
