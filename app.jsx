@@ -75,8 +75,7 @@ const Hero = () => (
         Matches you <Under>win</Under>.
       </h1>
       <p className="lede lede-cine">
-        Honest racquet and string tests, real match breakdowns, and the club player
-        version of what works at the high level.
+        Honest racquet and string tests, and simple tennis tips that hold up in your next match.
       </p>
       <div className="hero-ctas">
         <CTA variant="solid" onClick={() => window.open('https://youtube.com/@mptennis?sub_confirmation=1', '_blank', 'noopener')}>Subscribe on YouTube</CTA>
