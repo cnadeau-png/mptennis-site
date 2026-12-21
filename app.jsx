@@ -71,11 +71,11 @@ const Hero = () => (
     <div className="hero-cine-content">
       <Eyebrow>MPTennis · For club players</Eyebrow>
       <h1 className="display display-xl">
-        Gear that fits.<br/>
-        Matches you <Under>win</Under>.
+        Find the right racquet.<br/>
+        Then learn to <Under>win</Under> with it.
       </h1>
       <p className="lede lede-cine">
-        Honest racquet and string tests, and simple tennis tips that hold up in your next match.
+        Honest gear tests and coaching from a former NCAA captain and a varsity coach, for club players who compete.
       </p>
       <div className="hero-ctas">
         <CTA variant="solid" onClick={() => window.open('https://youtube.com/@mptennis?sub_confirmation=1', '_blank', 'noopener')}>Subscribe on YouTube</CTA>
