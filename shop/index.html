@@ -6,11 +6,44 @@
 .shop-thumb img { max-width:100%; max-height:80px; width:auto; height:auto; object-fit:contain; display:block; }
 .shop-grid--featured .shop-thumb { height: 100%; min-height: 220px; padding: 0; background: transparent; }
 .shop-grid--featured .shop-thumb img { max-height: 100%; max-width: 100%; object-fit: contain; }
+.pick { margin: 0 0 48px; }
+.pick-q { font-weight:700; margin-bottom:14px; }
+.pick-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+.pick-btn { display:flex; flex-direction:column; gap:4px; padding:16px 18px; border:1px solid var(--green-line); border-radius:8px; text-decoration:none; color:var(--ink); background:#fff; transition:border-color .2s, transform .2s; }
+.pick-btn:hover { border-color:var(--green); transform:translateY(-2px); }
+.pick-btn span { font-size:13px; color:var(--green); font-weight:600; }
+.sx-feature { display:grid; grid-template-columns:1.1fr 1fr; gap:36px; align-items:center; background:#fff; border:1px solid rgba(10,22,40,.08); border-radius:12px; padding:28px; margin-bottom:56px; box-shadow:0 10px 30px rgba(10,22,40,.06); }
+.sx-feature-img img { width:100%; border-radius:8px; display:block; }
+.sx-feature h2 { font-size:clamp(28px,3.4vw,40px); font-weight:800; letter-spacing:-0.02em; margin:10px 0 12px; }
+.sx-feature .sx-bullets { margin:16px 0 20px; }
+.sx-buy, .sx-buy { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+.sx-price { font-size:30px; font-weight:800; color:var(--ink); }
+.sx-price small { font-size:13px; font-weight:600; opacity:.55; }
+.sx-quote { margin:22px 0 0; padding-left:14px; border-left:3px solid var(--green); font-style:italic; font-size:14px; color:var(--ink-soft); }
+.sx-quote cite { display:block; font-style:normal; font-weight:700; font-size:12px; margin-top:6px; color:var(--green); }
+.shop-h { font-family:'Montserrat',sans-serif; font-weight:700; font-size:24px; margin:56px 0 18px; display:flex; align-items:center; gap:14px; }
+.shop-h span { width:24px; height:1px; background:var(--green); }
+.shop-sub { max-width:60ch; margin:-6px 0 22px; font-size:15px; line-height:1.6; color:var(--ink-soft); }
+.sx-stack { display:grid; gap:14px; }
+.sx-row { display:flex; justify-content:space-between; align-items:center; gap:24px; background:#fff; border:1px solid rgba(10,22,40,.08); border-radius:10px; padding:22px 24px; }
+.sx-row h3 { font-size:19px; font-weight:800; margin:8px 0 6px; }
+.sx-row .sx-why { margin:0; max-width:60ch; }
+@media (max-width:760px){ .sx-feature{grid-template-columns:1fr;} .sx-row{flex-direction:column; align-items:flex-start;} }
+.sx-feature, .sx-row { max-width:none !important; width:100%; margin-left:0; margin-right:0; box-sizing:border-box; }
+.sx-feature { padding:28px !important; }
+.sx-row { padding:22px 24px !important; margin:0 0 14px; }
+.sx-pill { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--green); border:1px solid var(--green-line); padding:3px 8px; border-radius:3px; }
+.sx-why { color:var(--ink-soft); line-height:1.6; }
+.sx-bullets { list-style:none; padding:0; display:grid; gap:8px; }
+.sx-bullets li { padding-left:24px; position:relative; }
+.sx-bullets li::before { content:"✓"; position:absolute; left:0; color:var(--green); font-weight:800; }
+.sx-btn { display:inline-block; background:var(--green); color:#fff !important; font-weight:800; font-size:14px; letter-spacing:.04em; text-transform:uppercase; padding:14px 24px; border-radius:6px; text-decoration:none; white-space:nowrap; }
+.sx-btn:hover { opacity:.9; }
 </style>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
-  <title>Shop · Recommended Gear · MPTennis</title>
+  <title>Shop · Training Plans and Gear · MPTennis</title>
   <meta name="description" content="The racquets, strings, and gear Cade and the MPTennis team actually use and recommend. Curated, honest, and built for club players and juniors."/>
   <meta name="robots" content="index, follow, max-image-preview:large"/>
   <link rel="canonical" href="https://mptennis.ca/shop/"/>
@@ -36,26 +69,64 @@
 
   <main>
     <header class="page-hero">
-      <div class="eyebrow">Recommended Gear</div>
-      <h1>What we actually play with.</h1>
-      <p class="lede">A short, opinionated list. No "top 10" SEO bait — just the racquets, strings, and accessories Cade and the team use, recommend in coaching, and trust on match day.</p>
+      <div class="eyebrow">The MPTennis Shop</div>
+      <h1>Stop guessing. Start winning.</h1>
+      <p class="lede">Training plans built by Cade and the MPTennis team for club players and junior families. Plus the gear partners we trust.</p>
     </header>
 
     <section class="page-section tight">
+      <div class="pick">
+        <p class="pick-q">What do you need right now?</p>
+        <div class="pick-row">
+          <a href="#blueprint" class="pick-btn"><b>I'm stuck at 4.0</b><span>The 4.0 Blueprint</span></a>
+          <a href="#free" class="pick-btn"><b>I want something free</b><span>7 Drills</span></a>
+          <a href="#college" class="pick-btn"><b>My kid wants college tennis</b><span>College guides</span></a>
+          <a href="#gear" class="pick-btn"><b>I need gear</b><span>Our partners</span></a>
+        </div>
+      </div>
 
-      <!-- ─────────── MPTennis Bundle ─────────── -->
-      <h2 style="font-family:'Montserrat',sans-serif; font-weight:700; font-size:24px; letter-spacing:-0.005em; margin-bottom:24px; display:flex; align-items:center; gap:14px;">
-        <span style="width:24px; height:1px; background:var(--green);"></span>
-        
-      </h2>
-      <div class="shop-grid shop-grid--featured" id="grid-bundle"></div>
+      <article class="sx-feature" id="blueprint">
+        <a href="./complete-tennis-performance-bundle.html" class="sx-feature-img"><img src="../assets/blueprint-cover.webp" alt="The 4.0 Blueprint" loading="lazy"/></a>
+        <div class="sx-feature-body">
+          <span class="sx-pill">For 3.5 to 4.0 players</span>
+          <h2>The 4.0 Blueprint</h2>
+          <p class="sx-why">Stop losing to players you should beat. One plan for your strokes, serve, fitness and mental game, built for adults with limited court time.</p>
+          <ul class="sx-bullets">
+            <li>Match patterns that beat pushers and close out sets</li>
+            <li>3 serve fixes and a pre serve routine</li>
+            <li>Gym work for a bigger, healthier serve</li>
+            <li>New: 5 lesson mental game module and match log</li>
+            <li>30 day money back guarantee</li>
+          </ul>
+          <div class="sx-buy">
+            <span class="sx-price">$27 <small>USD</small></span>
+            <a href="./complete-tennis-performance-bundle.html" class="sx-btn">See what's inside →</a>
+          </div>
+          <blockquote class="sx-quote">"I was stuck at a 3.0 level... I'm now playing at a 4.0 level and feeling more confident than ever!" <cite>Bharat Kant</cite></blockquote>
+        </div>
+      </article>
 
-      <!-- ─────────── Partner Stores ─────────── -->
-      <h2 style="font-family:'Montserrat',sans-serif; font-weight:700; font-size:24px; letter-spacing:-0.005em; margin: 60px 0 24px; display:flex; align-items:center; gap:14px;">
-        <span style="width:24px; height:1px; background:var(--green);"></span>
-        Where we shop
-      </h2>
-      <p style="color:rgba(255,255,255,0.65); max-width:60ch; margin: -8px 0 24px; font-size:15px; line-height:1.6;">Three partners we vet, trust, and send our own players to. Use the links below for MPTennis pricing.</p>
+      <h2 class="shop-h" id="free"><span></span>Start free</h2>
+      <article class="sx-row">
+        <div><span class="sx-pill">Free</span><h3>7 Drills to Win More Matches in 30 Days</h3><p class="sx-why">The drills we use with UNB Reds players, juniors and club players. Video demos plus a Game Style Worksheet.</p></div>
+        <a href="https://chrismptennis.gumroad.com/l/7drills" target="_blank" rel="noopener" class="sx-btn">Get it free →</a>
+      </article>
+
+      <h2 class="shop-h" id="college"><span></span>For juniors and parents</h2>
+      <p class="shop-sub">We work with competitive juniors building toward college tennis. These guides show your family the path.</p>
+      <div class="sx-stack">
+        <article class="sx-row">
+          <div><span class="sx-pill">Course</span><h3>The College Tennis Blueprint</h3><p class="sx-why">Recruiting step by step: build a profile coaches read, find schools that fit and contact coaches the right way.</p></div>
+          <div class="sx-buy"><span class="sx-price">$40 <small>USD</small></span><a href="https://chrismptennis.gumroad.com/l/adqnj" target="_blank" rel="noopener" class="sx-btn">Get the course →</a></div>
+        </article>
+        <article class="sx-row">
+          <div><span class="sx-pill">Ebook</span><h3>Small Town To NCAA</h3><p class="sx-why">How Cade went from a small Canadian town to NCAA captain. A 29 page guide on the pro athlete mindset, with a bonus for tennis parents.</p></div>
+          <div class="sx-buy"><span class="sx-price">$5 <small>USD</small></span><a href="https://chrismptennis.gumroad.com/l/thnqo" target="_blank" rel="noopener" class="sx-btn">Get the ebook →</a></div>
+        </article>
+      </div>
+
+      <h2 class="shop-h" id="gear"><span></span>Where we shop</h2>
+      <p class="shop-sub">Three partners we vet, trust and send our own players to. Use the links below for MPTennis pricing.</p>
       <div class="shop-grid" id="grid-partners"></div>
 
       <p class="shop-affiliate-note">
@@ -140,12 +211,12 @@
           <article class="shop-card">
             <div class="shop-thumb">${img}</div>
             <div class="body">
-              ${p.pill ? `<span class="pill">${escapeHtml(p.pill)}</span>` : ''}
+              ${p.pill ? `<span class="sx-pill">${escapeHtml(p.pill)}</span>` : ''}
               <h3>${escapeHtml(p.title)}</h3>
-              <p class="why">${escapeHtml(p.why)}</p>
-              ${p.bullets && p.bullets.length ? `<ul class="bullets">${p.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}</ul>` : ''}
+              <p class="sx-why">${escapeHtml(p.why)}</p>
+              ${p.bullets && p.bullets.length ? `<ul class="sx-bullets">${p.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}</ul>` : ''}
               ${p.bullets && p.bullets.length
-                ? `<a href="${escapeAttr(p.link)}" target="_blank" rel="noopener sponsored" class="bundle-cta">View the bundle →</a>`
+                ? `<a href="${escapeAttr(p.link)}" target="_blank" rel="noopener sponsored" class="sx-btn">View the bundle →</a>`
                 : `<div class="buy-centered">
                     <a href="${escapeAttr(p.link)}" target="_blank" rel="noopener sponsored" class="buy-btn">Buy →</a>
                     ${p.approx ? `<div class="promo-code">${escapeHtml(p.approx)}</div>` : ''}
@@ -163,8 +234,7 @@
     }
     function escapeAttr(s) { return escapeHtml(s); }
 
-    renderShopGrid('grid-bundle', PRODUCTS.bundle);
-    renderShopGrid('grid-partners', PRODUCTS.partners);
+        renderShopGrid('grid-partners', PRODUCTS.partners);
   </script>
 </body>
 </html>
