@@ -87,7 +87,7 @@ const Hero = () => (
       <span>·</span>
       <span>5M+ views</span>
       <span>·</span>
-      <span>Cade Nadeau · 11.20 UTR · NCAA Captain</span>
+      <span>Cade Nadeau · Highest UTR 11.23 · NCAA Captain</span>
     </div>
   </section>
 );

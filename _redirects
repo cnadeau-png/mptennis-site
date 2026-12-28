@@ -15,3 +15,9 @@
 /racquetfit /tools/racquet-fit 301
 /fit /tools/racquet-fit 301
 /blueprint /shop/complete-tennis-performance-bundle 302
+
+# Ask Us and Inner Circle are not offered for now (Dec 28, 2026). Temporary redirects, so they can come back.
+/ask-us /shop/complete-tennis-performance-bundle 302
+/ask-us/ /shop/complete-tennis-performance-bundle 302
+/inner-circle /shop/complete-tennis-performance-bundle 302
+/inner-circle/ /shop/complete-tennis-performance-bundle 302
